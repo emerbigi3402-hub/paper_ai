@@ -346,7 +346,6 @@
   }
   const P = readParams();
   const MODE = P.get('t') ? 'share' : 'lib';
-  const TOKEN = P.get('k') || '';
   const OPEN_DOC = (P.get('doc') || '').replace(/[^A-Za-z0-9]/g, '');
   const CATS = ['ทั้งหมด', 'ประชุม', 'คำสั่ง', 'ส่งงาน', 'ระบบงาน', 'แจ้งเวียน', 'อบรม', 'อื่น ๆ'];
   const DEADLINE = 'กำหนดส่ง';
@@ -418,10 +417,9 @@
   }
 
   async function load(isRefresh) {
-    if (!TOKEN) { showError('กรุณาเปิดหน้านี้จากปุ่ม "เปิดคลังเอกสาร" ในแชตบอท (พิมพ์ คลังเอกสาร)'); return; }
     $('refreshBtn').classList.add('spin');
     try {
-      const d = await api({ action: 'library', k: TOKEN });
+      const d = await api({ action: 'library' });
       if (!d || d.error) throw new Error((d && d.error) || 'โหลดข้อมูลไม่สำเร็จ');
       S.docs = d.docs || []; S.events = d.events || []; S.today = d.today || '';
       $('loading').hidden = true; $('content').hidden = false;
