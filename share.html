@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>แชร์การ์ดไปกลุ่มอื่น • คลังเอกสารงาน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Sarabun:wght@400;600;700&family=Taviraj:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js" charset="utf-8"></script>
+<style>
+  /* โทนกรมท่า-ทอง ชุดเดียวกับการ์ด Flex ของปฏิทินงาน */
+  :root {
+    --navy: #0f1b4c; --navy2: #18265f; --gold: #d4af37; --gold-soft: #ebd28c; --gold-deep: #9c7a2e;
+    --cream: #faf5e8; --light: #f3ebd6; --ink: #1b2559; --bad: #f2b8b5;
+    --g-gold: linear-gradient(180deg, #fbe9ae 0%, #e3bd5c 48%, #c39232 100%);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: 'Sarabun', sans-serif; color: var(--light); line-height: 1.65; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+    background: radial-gradient(700px 420px at 50% 0%, rgba(212, 175, 55, .16), transparent 70%), linear-gradient(180deg, var(--navy2), var(--navy));
+    word-break: normal; overflow-wrap: break-word;
+  }
+  .frame { width: 100%; max-width: 420px; padding: 3px; border: 2px solid var(--gold); border-radius: 18px; box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .8); animation: rise .5s cubic-bezier(.2, .7, .2, 1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: none; } }
+  .card { position: relative; border: 1px solid var(--gold-deep); border-radius: 14px; padding: 26px 20px 22px; text-align: center; background: linear-gradient(180deg, var(--navy2), var(--navy)); overflow: hidden; }
+  .card::after {
+    content: ''; position: absolute; inset: 4px; pointer-events: none;
+    background: var(--c-tl) top left / 40px 40px no-repeat, var(--c-tr) top right / 40px 40px no-repeat,
+      var(--c-bl) bottom left / 40px 40px no-repeat, var(--c-br) bottom right / 40px 40px no-repeat;
+  }
+  .en { font-family: 'Cinzel', serif; font-size: .78rem; letter-spacing: .3em; color: var(--gold-soft); font-weight: 700; }
+  h1 { font-family: 'Taviraj', serif; font-size: 1.5rem; margin: 6px 0 2px; color: #fff4d2; line-height: 1.4; }
+  .rule { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 10px 0 16px; }
+  .rule span { width: 64px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold)); }
+  .rule span:last-child { transform: scaleX(-1); }
+  .rule i { width: 9px; height: 9px; transform: rotate(45deg); background: var(--g-gold); }
+  .ticket { position: relative; z-index: 1; display: flex; text-align: left; border-radius: 14px; overflow: hidden; background: linear-gradient(160deg, #faf5e8, #efe4c8); color: var(--ink); margin: 0 4px; }
+  .stub { flex: none; width: 62px; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; background: linear-gradient(180deg, #f3e6c1, #e1cb93); border-right: 2px dotted var(--gold); }
+  .tk-body { padding: 10px 12px; min-width: 0; }
+  .tk-eye { font-size: .7rem; letter-spacing: .14em; color: #7c80a8; font-weight: 700; }
+  .tk-title { font-family: 'Taviraj', serif; font-weight: 700; font-size: 1.02rem; line-height: 1.45; }
+  .status { position: relative; z-index: 1; margin: 16px 6px 4px; font-size: .98rem; min-height: 1.6em; }
+  .status.bad { color: var(--bad); }
+  .status.good { color: #bfe7c6; font-weight: 700; }
+  .ring { width: 34px; height: 34px; margin: 4px auto 0; border-radius: 50%; border: 3px solid rgba(235, 210, 140, .25); border-top-color: var(--gold); animation: spin .9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .acts { position: relative; z-index: 1; display: grid; gap: 8px; margin-top: 16px; }
+  .btn { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; border-radius: 12px; font: 700 1rem 'Sarabun', sans-serif; cursor: pointer; white-space: nowrap; }
+  .btn:active { transform: scale(.97); }
+  .btn-gold { border: 1px solid #b8902f; color: #0f1b4c; background: var(--g-gold); box-shadow: 0 10px 18px -12px rgba(0, 0, 0, .8); }
+  .btn-gold::after { content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .7), transparent); transform: skewX(-20deg); animation: shine 3.2s ease-in-out infinite; }
+  @keyframes shine { 0%, 60% { left: -60%; } 100% { left: 140%; } }
+  .btn-link { border: 1px solid var(--gold-deep); background: transparent; color: var(--gold-soft); }
+  .foot { position: relative; z-index: 1; margin-top: 16px; font-size: .72rem; color: var(--gold-deep); }
+  @media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="card">
+    <div class="en">SHARE CARD</div>
+    <h1>แชร์การ์ดไปกลุ่มอื่น</h1>
+    <div class="rule"><span></span><i></i><span></span></div>
+    <div class="ticket" id="ticket" hidden>
+      <div class="stub">📤</div>
+      <div class="tk-body"><div class="tk-eye">C A R D  ·  การ์ด</div><div class="tk-title" id="title"></div></div>
+    </div>
+    <div class="ring" id="ring"></div>
+    <div class="status" id="status">กำลังเตรียมการ์ด…</div>
+    <div class="acts">
+      <button class="btn btn-gold" id="pickBtn" type="button" hidden onclick="pick()">📤 เลือกกลุ่ม / เพื่อนปลายทาง</button>
+      <button class="btn btn-link" id="closeBtn" type="button" hidden onclick="closeNow()">ปิดหน้านี้</button>
+    </div>
+    <div class="foot">คลังเอกสารงาน • หน่วยไตเทียม</div>
+  </div>
+</div>
+
+<script>
+  // ปกติไม่ต้องแก้: บอทส่ง LIFF ID และ URL ของ Apps Script มากับลิงก์ปุ่มแชร์อยู่แล้ว
+  const DEFAULT_LIFF_ID = '';
+  const DEFAULT_API = '';
+
+  let cardMsg = null;
+  const $ = id => document.getElementById(id);
+
+  function setStatus(text, kind) {
+    const s = $('status');
+    s.textContent = text;
+    s.className = 'status' + (kind ? ' ' + kind : '');
+    $('ring').hidden = kind !== 'wait';
+  }
+
+  /** อ่านพารามิเตอร์ทั้งจาก URL ปกติ และจาก liff.state (ตอน LINE เปิดหน้าครั้งแรก) */
+  function params() {
+    const q = new URLSearchParams(location.search);
+    const st = q.get('liff.state');
+    if (st) {
+      const i = st.indexOf('?');
+      if (i >= 0) new URLSearchParams(st.slice(i + 1)).forEach((v, k) => { if (!q.has(k)) q.set(k, v); });
+    }
+    return q;
+  }
+
+  function fail(msg) {
+    setStatus(msg, 'bad');
+    $('closeBtn').hidden = false;
+  }
+
+  function closeNow() {
+    try { if (window.liff && liff.isInClient()) { liff.closeWindow(); return; } } catch (e) { /* เปิดนอก LINE */ }
+    window.close();
+  }
+
+  async function main() {
+    setCorners();
+    setStatus('กำลังเตรียมการ์ด…', 'wait');
+    const q = params();
+    const liffId = q.get('lid') || DEFAULT_LIFF_ID;
+    if (!liffId) return fail('ไม่พบ LIFF ID กรุณากดปุ่มแชร์จากการ์ดในแชตบอทอีกครั้ง');
+    try { await liff.init({ liffId: liffId }); }
+    catch (e) { return fail('เปิด LIFF ไม่สำเร็จ: ' + (e && e.message ? e.message : e)); }
+    if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return; }
+
+    const p = params();
+    const api = p.get('api') || DEFAULT_API;
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(api)) return fail('ลิงก์แชร์ไม่สมบูรณ์ กรุณากดปุ่มแชร์จากการ์ดอีกครั้ง');
+    const url = api + '?action=share&t=' + encodeURIComponent(p.get('t') || '') + '&id=' + encodeURIComponent(p.get('id') || '') + '&s=' + encodeURIComponent(p.get('s') || '');
+    let data;
+    try {
+      const res = await fetch(url);
+      const txt = await res.text();
+      try { data = JSON.parse(txt); }
+      catch (e) { return fail('เซิร์ฟเวอร์ไม่ได้ตอบเป็น JSON: ' + txt.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 200)); }
+    } catch (e) { return fail('ติดต่อเซิร์ฟเวอร์ไม่สำเร็จ: ' + (e && e.message ? e.message : e)); }
+    if (!data || data.error || !data.message) return fail((data && data.error) || 'เตรียมการ์ดไม่สำเร็จ');
+
+    cardMsg = data.message;
+    $('title').textContent = data.title || '';
+    $('ticket').hidden = false;
+    if (!liff.isApiAvailable('shareTargetPicker')) return fail('LIFF นี้ยังไม่ได้เปิด shareTargetPicker (LINE Developers → LIFF → เปิด shareTargetPicker)');
+    pick();
+  }
+
+  async function pick() {
+    if (!cardMsg) return;
+    $('pickBtn').hidden = true;
+    setStatus('เลือกกลุ่มหรือเพื่อนที่ต้องการส่งการ์ด', 'wait');
+    try {
+      const r = await liff.shareTargetPicker([cardMsg], { isMultiple: true });
+      if (r) {
+        setStatus('✓ ส่งการ์ดเรียบร้อยแล้ว', 'good');
+        setTimeout(closeNow, 1300);
+      } else {
+        setStatus('ยังไม่ได้เลือกปลายทาง กดปุ่มด้านล่างเพื่อเลือกอีกครั้ง');
+        $('pickBtn').hidden = false; $('closeBtn').hidden = false;
+      }
+    } catch (e) {
+      fail('ส่งการ์ดไม่สำเร็จ: ' + (e && e.message ? e.message : e));
+      $('pickBtn').hidden = false;
+    }
+  }
+
+  /** ลวดลายทองที่มุมกรอบ */
+  function setCorners() {
+    const svg = rot => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#8a6418"/><stop offset=".45" stop-color="#fff0b8"/><stop offset="1" stop-color="#9c7a2e"/></linearGradient></defs>' +
+      '<g transform="rotate(' + rot + ' 20 20)" fill="none" stroke="url(#g)" stroke-linecap="round">' +
+      '<path d="M2 27V8a6 6 0 0 1 6-6h19" stroke-width="1.8"/><path d="M6.5 21V10.5a4 4 0 0 1 4-4H21" stroke-width="1"/>' +
+      '<path d="M10.5 13.5c3.2-.3 5.1 1.6 5.3 4.8-3.2.3-5.1-1.6-5.3-4.8z" fill="url(#g)" stroke="none"/>' +
+      '<circle cx="27" cy="2" r="1.5" fill="#d4af37" stroke="none"/><circle cx="2" cy="27" r="1.5" fill="#d4af37" stroke="none"/></g></svg>';
+    const url = rot => 'url("data:image/svg+xml,' + encodeURIComponent(svg(rot)) + '")';
+    const r = document.documentElement.style;
+    r.setProperty('--c-tl', url(0)); r.setProperty('--c-tr', url(90)); r.setProperty('--c-br', url(180)); r.setProperty('--c-bl', url(270));
+  }
+
+  main();
+</script>
+</body>
+</html>
