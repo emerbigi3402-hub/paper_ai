@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>คลังเอกสารงาน • HD Document Vault</title>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js" charset="utf-8"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
@@ -209,6 +210,39 @@
   .toast.show { opacity: 1; transform: translateX(-50%); }
   .foot { text-align: center; margin-top: 32px; color: var(--gold-d); font-family: 'Cinzel', serif; font-size: .7rem; letter-spacing: .24em; }
 
+
+  /* ===== โหมดแชร์การ์ดไปกลุ่มอื่น (กรมท่า-ทอง ชุดเดียวกับการ์ด Flex) ===== */
+  #shareView { display: none; }
+  body.share-mode { background: radial-gradient(700px 420px at 50% 0%, rgba(212, 175, 55, .16), transparent 70%), linear-gradient(180deg, #18265f, #0f1b4c); }
+  body.share-mode .hero, body.share-mode .wrap, body.share-mode .stars { display: none; }
+  body.share-mode #shareView { display: flex; min-height: 100vh; align-items: center; justify-content: center; padding: 20px; color: #f3ebd6; }
+  .sv-frame { width: 100%; max-width: 420px; padding: 3px; border: 2px solid #d4af37; border-radius: 18px; box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .8); animation: rise .5s var(--ease) both; }
+  .sv-card { position: relative; border: 1px solid #9c7a2e; border-radius: 14px; padding: 26px 20px 22px; text-align: center; background: linear-gradient(180deg, #18265f, #0f1b4c); overflow: hidden; }
+  .sv-card::after {
+    content: ''; position: absolute; inset: 4px; pointer-events: none;
+    background: var(--c-tl) top left / 40px 40px no-repeat, var(--c-tr) top right / 40px 40px no-repeat,
+      var(--c-bl) bottom left / 40px 40px no-repeat, var(--c-br) bottom right / 40px 40px no-repeat;
+  }
+  .sv-en { font-family: 'Cinzel', serif; font-size: .78rem; letter-spacing: .3em; color: #ebd28c; font-weight: 700; }
+  .sv-h1 { font-family: var(--th); font-size: 1.6rem; margin: 6px 0 2px; color: #fff4d2; line-height: 1.35; font-weight: 700; }
+  .sv-rule { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 10px 0 16px; }
+  .sv-rule span { width: 64px; height: 2px; background: linear-gradient(90deg, transparent, #d4af37); }
+  .sv-rule span:last-child { transform: scaleX(-1); }
+  .sv-rule i { width: 9px; height: 9px; transform: rotate(45deg); background: var(--g-gold); }
+  .sv-ticket { position: relative; z-index: 1; display: flex; text-align: left; border-radius: 14px; overflow: hidden; background: linear-gradient(160deg, #faf5e8, #efe4c8); color: #1b2559; margin: 0 4px; }
+  .sv-stub { flex: none; width: 62px; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; background: linear-gradient(180deg, #f3e6c1, #e1cb93); border-right: 2px dotted #d4af37; }
+  .sv-body { padding: 10px 12px; min-width: 0; }
+  .sv-eye { font-size: .74rem; letter-spacing: .14em; color: #7c80a8; font-weight: 700; }
+  .sv-title { font-family: var(--th); font-weight: 700; font-size: 1.08rem; line-height: 1.4; }
+  .sv-status { position: relative; z-index: 1; margin: 16px 6px 4px; font-size: 1.02rem; min-height: 1.6em; }
+  .sv-status.bad { color: #f2b8b5; }
+  .sv-status.good { color: #bfe7c6; font-weight: 700; }
+  .sv-ring { width: 34px; height: 34px; margin: 4px auto 0; border-radius: 50%; border: 3px solid rgba(235, 210, 140, .25); border-top-color: #d4af37; animation: spin .9s linear infinite; }
+  .sv-acts { position: relative; z-index: 1; display: grid; gap: 8px; margin-top: 16px; }
+  .sv-acts .btn { min-height: 46px; }
+  .btn-navlink { border: 1px solid #9c7a2e; background: transparent; color: #ebd28c; }
+  .sv-foot { position: relative; z-index: 1; margin-top: 16px; font-size: .8rem; color: #9c7a2e; }
+
   @media (max-width: 380px) {
     .hero h1 { font-size: 1.8rem; }
     .stat-num { font-size: 1.6rem; }
@@ -272,11 +306,48 @@
     <div class="sheet-body" id="mBody"></div>
   </div>
 </div>
+
+<section id="shareView">
+  <div class="sv-frame">
+    <div class="sv-card">
+      <div class="sv-en">SHARE CARD</div>
+      <div class="sv-h1">แชร์การ์ดไปกลุ่มอื่น</div>
+      <div class="sv-rule"><span></span><i></i><span></span></div>
+      <div class="sv-ticket" id="svTicket" hidden>
+        <div class="sv-stub">📤</div>
+        <div class="sv-body"><div class="sv-eye">C A R D  ·  การ์ด</div><div class="sv-title" id="svTitle"></div></div>
+      </div>
+      <div class="sv-ring" id="svRing"></div>
+      <div class="sv-status" id="svStatus">กำลังเตรียมการ์ด…</div>
+      <div class="sv-acts">
+        <button class="btn btn-gold" id="svPick" type="button" hidden onclick="sharePick()">📤 เลือกกลุ่ม / เพื่อนปลายทาง</button>
+        <button class="btn btn-navlink" id="svClose" type="button" hidden onclick="closeApp()">ปิดหน้านี้</button>
+      </div>
+      <div class="sv-foot">คลังเอกสารงาน • หน่วยไตเทียม</div>
+    </div>
+  </div>
+</section>
 <div class="toast" id="toast"></div>
 
 <script>
-  const TOKEN = <?!= JSON.stringify(token) ?>;
-  const OPEN_DOC = <?!= JSON.stringify(docId) ?>;
+  // ===== ตั้งค่า (ข้อมูลไม่ลับ ใส่บน GitHub ได้) =====
+  const API_URL = 'https://script.google.com/macros/s/AKfycbztSvDpuCv-0ybfpKqywj0HZZ8R1arvo42-7Q70HwLw0-vi5W2UAhmswDml8W32kWNa9g/exec';
+  const LIFF_ID = '2007331187-81E8x3Ug';
+
+  /** อ่านพารามิเตอร์ทั้งจาก URL ปกติ และจาก liff.state (ตอน LINE เปิดหน้าครั้งแรก) */
+  function readParams() {
+    const q = new URLSearchParams(location.search);
+    const st = q.get('liff.state');
+    if (st) {
+      const i = st.indexOf('?');
+      if (i >= 0) new URLSearchParams(st.slice(i + 1)).forEach((v, k) => { if (!q.has(k)) q.set(k, v); });
+    }
+    return q;
+  }
+  const P = readParams();
+  const MODE = P.get('t') ? 'share' : 'lib';
+  const TOKEN = P.get('k') || '';
+  const OPEN_DOC = (P.get('doc') || '').replace(/[^A-Za-z0-9]/g, '');
   const CATS = ['ทั้งหมด', 'ประชุม', 'คำสั่ง', 'ส่งงาน', 'ระบบงาน', 'แจ้งเวียน', 'อบรม', 'อื่น ๆ'];
   const DEADLINE = 'กำหนดส่ง';
   const M_S = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
@@ -337,20 +408,31 @@
   }
 
   // ---------- โหลดข้อมูล ----------
-  function load(isRefresh) {
-    if (!(window.google && google.script && google.script.run)) { showError('เปิดหน้านี้จากลิงก์ในแชต LINE เท่านั้น'); return; }
+  /** เรียก Apps Script (GET) แล้วอ่านผลเป็น JSON พร้อมแสดงสาเหตุจริงเมื่อผิดพลาด */
+  async function api(params) {
+    const qs = Object.keys(params).map(k => k + '=' + encodeURIComponent(params[k])).join('&');
+    const res = await fetch(API_URL + '?' + qs);
+    const txt = await res.text();
+    try { return JSON.parse(txt); }
+    catch (e) { throw new Error('เซิร์ฟเวอร์ไม่ได้ตอบเป็น JSON: ' + txt.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 200)); }
+  }
+
+  async function load(isRefresh) {
+    if (!TOKEN) { showError('กรุณาเปิดหน้านี้จากปุ่ม "เปิดคลังเอกสาร" ในแชตบอท (พิมพ์ คลังเอกสาร)'); return; }
     $('refreshBtn').classList.add('spin');
-    google.script.run
-      .withSuccessHandler(d => {
-        $('refreshBtn').classList.remove('spin');
-        S.docs = (d && d.docs) || []; S.events = (d && d.events) || []; S.today = (d && d.today) || '';
-        $('loading').hidden = true; $('content').hidden = false;
-        renderAll();
-        if (isRefresh) toast('อัปเดตข้อมูลแล้ว');
-        else if (OPEN_DOC) openDoc(OPEN_DOC);
-      })
-      .withFailureHandler(e => { $('refreshBtn').classList.remove('spin'); showError(e && e.message ? e.message : String(e)); })
-      .getLibrary(TOKEN);
+    try {
+      const d = await api({ action: 'library', k: TOKEN });
+      if (!d || d.error) throw new Error((d && d.error) || 'โหลดข้อมูลไม่สำเร็จ');
+      S.docs = d.docs || []; S.events = d.events || []; S.today = d.today || '';
+      $('loading').hidden = true; $('content').hidden = false;
+      renderAll();
+      if (isRefresh) toast('อัปเดตข้อมูลแล้ว');
+      else if (OPEN_DOC) openDoc(OPEN_DOC);
+    } catch (e) {
+      showError(e && e.message ? e.message : String(e));
+    } finally {
+      $('refreshBtn').classList.remove('spin');
+    }
   }
 
   function showError(msg) {
@@ -483,10 +565,73 @@
     else fallback();
   }
 
+
+  // ---------- โหมดแชร์การ์ดไปกลุ่มอื่น (LIFF shareTargetPicker) ----------
+  let cardMsg = null;
+  function svStatus(text, kind) {
+    const s = $('svStatus');
+    s.textContent = text;
+    s.className = 'sv-status' + (kind ? ' ' + kind : '');
+    $('svRing').hidden = kind !== 'wait';
+  }
+  function svFail(msg) { svStatus(msg, 'bad'); $('svClose').hidden = false; }
+  function closeApp() {
+    try { if (window.liff && liff.isInClient()) { liff.closeWindow(); return; } } catch (e) { /* เปิดนอก LINE */ }
+    window.close();
+  }
+
+  async function startShare() {
+    document.body.classList.add('share-mode');
+    svStatus('กำลังเตรียมการ์ด…', 'wait');
+    if (!window.liff) return svFail('โหลด LIFF ไม่สำเร็จ กรุณาเปิดจากปุ่มในแชตบอทอีกครั้ง');
+    try { await liff.init({ liffId: LIFF_ID }); }
+    catch (e) { return svFail('เปิด LIFF ไม่สำเร็จ: ' + (e && e.message ? e.message : e)); }
+    if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return; }
+    const q = readParams();
+    let data;
+    try { data = await api({ action: 'share', t: q.get('t') || '', id: q.get('id') || '', s: q.get('s') || '' }); }
+    catch (e) { return svFail(e && e.message ? e.message : String(e)); }
+    if (!data || data.error || !data.message) return svFail((data && data.error) || 'เตรียมการ์ดไม่สำเร็จ');
+    cardMsg = data.message;
+    $('svTitle').innerHTML = nw(data.title || '');
+    $('svTicket').hidden = false;
+    if (!liff.isApiAvailable('shareTargetPicker')) return svFail('LIFF นี้ยังไม่ได้เปิด shareTargetPicker (LINE Developers → LIFF → เปิด shareTargetPicker)');
+    sharePick();
+  }
+
+  async function sharePick() {
+    if (!cardMsg) return;
+    $('svPick').hidden = true;
+    svStatus('เลือกกลุ่มหรือเพื่อนที่ต้องการส่งการ์ด', 'wait');
+    try {
+      const r = await liff.shareTargetPicker([cardMsg], { isMultiple: true });
+      if (r) {
+        svStatus('✓ ส่งการ์ดเรียบร้อยแล้ว', 'good');
+        setTimeout(closeApp, 1300);
+      } else {
+        svStatus('ยังไม่ได้เลือกปลายทาง กดปุ่มด้านล่างเพื่อเลือกอีกครั้ง');
+        $('svPick').hidden = false; $('svClose').hidden = false;
+      }
+    } catch (e) {
+      svFail('ส่งการ์ดไม่สำเร็จ: ' + (e && e.message ? e.message : e));
+      $('svPick').hidden = false;
+    }
+  }
+
+  /** โหมดคลังเอกสาร: เปิด LIFF ด้วย (ไม่บังคับล็อกอิน) เพื่อให้ปุ่มปิดหน้าทำงานใน LINE */
+  function initLiffQuietly() {
+    try { if (window.liff) liff.init({ liffId: LIFF_ID }).catch(() => {}); } catch (e) { /* ไม่เป็นไร */ }
+  }
+
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDoc(); });
   setCorners();
-  makeStars();
-  load(false);
+  if (MODE === 'share') {
+    startShare();
+  } else {
+    makeStars();
+    initLiffQuietly();
+    load(false);
+  }
 </script>
 </body>
 </html>
