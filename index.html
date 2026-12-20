@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<base target="_blank">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>คลังเอกสารงาน • HD Document Vault</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== ฟอนต์ TH Sarabun PSK (ไทยสารบรรณ) =====
+     ใช้ฟอนต์ที่ติดตั้งในเครื่องก่อน ถ้าไม่มี (เช่น มือถือ) จะโหลดจาก CDN
+     ถ้าอัปโหลดไฟล์ฟอนต์ไว้ใน GitHub ของตนเอง เปลี่ยน url ตรงนี้ได้
+     size-adjust ขยายขนาด เพราะ TH Sarabun PSK ตัวเล็กกว่าฟอนต์ทั่วไปที่ขนาดเดียวกัน */
+  @font-face {
+    font-family: 'PSK'; font-weight: 400; font-style: normal; font-display: swap; size-adjust: 135%;
+    src: local('TH SarabunPSK'), local('TH Sarabun PSK'), local('THSarabunPSK'),
+      url('https://cdn.jsdelivr.net/gh/SarabunConsortium/TH-Sarabun-PSK@master/THSarabunPSK%20Regular.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'PSK'; font-weight: 700; font-style: normal; font-display: swap; size-adjust: 135%;
+    src: local('TH SarabunPSK Bold'), local('TH Sarabun PSK Bold'), local('THSarabunPSK-Bold'),
+      url('https://cdn.jsdelivr.net/gh/SarabunConsortium/TH-Sarabun-PSK@master/THSarabunPSK%20Bold.ttf') format('truetype');
+  }
+  /* ===== โทน ครีม · เขียวเข้ม · ทอง ชุดเดียวกับ HD Unit Overview ===== */
+  :root {
+    --cream: #fbf6ea; --cream-2: #f3e8cc; --paper: #fffdf6;
+    --green-dd: #072d21; --green-d: #0b3d2e; --green: #14532d; --green-m: #1f6f4a; --green-l: #e3efe6; --green-ll: #f1f7f2;
+    --gold: #d4a73c; --gold-l: #f1d68a; --gold-xl: #fff2c6; --gold-d: #9a7023; --gold-dd: #6e4f17;
+    --ink: #15261e; --ink-2: #33473c; --muted: #66756c;
+    --line: rgba(184, 144, 47, .45); --line-2: rgba(184, 144, 47, .24);
+    --bad: #b3261e; --bad-l: #fbeae8; --rec: #24557a; --rec-l: #eef4f8;
+    --g-band: linear-gradient(90deg, #0b3d2e 0%, #14532d 55%, #1f6f4a 100%);
+    --g-green: linear-gradient(180deg, #1f6f4a, #0b3d2e);
+    --g-gold: linear-gradient(180deg, #fbe9ae 0%, #e3bd5c 48%, #c39232 100%);
+    --g-paper: linear-gradient(180deg, #fffdf6, #fbf3df);
+    --ease: cubic-bezier(.2, .7, .2, 1);
+    --th: 'PSK', 'TH SarabunPSK', 'Sarabun', sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; }
+  body {
+    font-family: var(--th); font-size: 16px; line-height: 1.6; color: var(--ink);
+    background:
+      radial-gradient(900px 520px at 50% -8%, rgba(31, 111, 74, .14), transparent 70%),
+      radial-gradient(700px 420px at 100% 100%, rgba(212, 167, 60, .14), transparent 70%),
+      var(--cream);
+    min-height: 100vh; overflow-x: hidden;
+    word-break: normal; overflow-wrap: break-word; line-break: auto;
+  }
+  [hidden] { display: none !important; }
+  button, input { font-family: inherit; }
+  .nw { white-space: nowrap; }
+  .f-deco { font-family: 'Cinzel', serif; }
+
+  /* ประกายทองระยิบระยับ */
+  .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .stars i { position: absolute; border-radius: 50%; background: radial-gradient(circle, #fff6d0 0%, #d4a73c 55%, transparent 72%); opacity: 0; animation: twinkle var(--d, 4s) ease-in-out infinite; animation-delay: var(--dl, 0s); }
+  @keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.5); } 50% { opacity: .85; transform: scale(1.15); } }
+
+  /* ---------- ส่วนหัว ---------- */
+  .hero { position: relative; z-index: 1; text-align: center; padding: 30px 16px 22px; background: var(--g-band); color: var(--cream); box-shadow: 0 12px 30px -18px rgba(7, 45, 33, .9); overflow: hidden; }
+  .hero::before, .hero::after { content: ''; position: absolute; left: 12px; right: 12px; height: 4px; border-top: 1px solid rgba(241, 214, 138, .85); border-bottom: 1px solid rgba(241, 214, 138, .45); }
+  .hero::before { top: 10px; }
+  .hero::after { bottom: 10px; }
+  .hero-glow { position: absolute; inset: -40% -10% auto; height: 160%; background: radial-gradient(closest-side, rgba(241, 214, 138, .16), transparent); pointer-events: none; }
+  .ht-k { font-family: 'Cinzel', serif; font-size: .72rem; letter-spacing: .22em; color: var(--gold-l); font-weight: 700; }
+  .hero .ht-k { padding: 0 44px; }
+  .hero h1 { font-family: var(--th); font-size: 2.05rem; line-height: 1.3; margin: 8px 0 2px; color: var(--paper); font-weight: 700; text-shadow: 0 2px 12px rgba(0, 0, 0, .25); }
+  .hero-sub { font-size: .95rem; color: var(--green-l); }
+  .gold-rule { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 12px; }
+  .gold-rule span { width: 70px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold)); }
+  .gold-rule span:last-child { transform: scaleX(-1); }
+  .gold-rule i { width: 9px; height: 9px; transform: rotate(45deg); background: var(--g-gold); box-shadow: 0 0 0 1.5px var(--gold-d); }
+  .btn-orb {
+    position: absolute; top: 20px; right: 16px; z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: 0; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; color: var(--green-dd); background: var(--g-gold);
+    box-shadow: 0 0 0 2px rgba(255, 242, 198, .5), 0 6px 14px -6px rgba(0, 0, 0, .6);
+  }
+  .btn-orb:active { transform: scale(.92) rotate(-40deg); }
+  .btn-orb svg { width: 18px; height: 18px; }
+  .btn-orb.spin svg { animation: spin 1s linear infinite; }
+
+  .wrap { position: relative; z-index: 1; max-width: 780px; margin: 0 auto; padding: 18px 14px 48px; }
+
+  /* ---------- การ์ดกรอบทอง ---------- */
+  .card {
+    position: relative; background: var(--g-paper); border: 1px solid var(--line); border-radius: 16px; padding: 16px;
+    box-shadow: 0 12px 26px -18px rgba(70, 52, 10, .6), inset 0 0 0 1px rgba(255, 255, 255, .7);
+    animation: unfold .6s var(--ease) both; transform-origin: top center;
+  }
+  .card::after {
+    content: ''; position: absolute; inset: 5px; pointer-events: none;
+    background: var(--c-tl) top left / 30px 30px no-repeat, var(--c-tr) top right / 30px 30px no-repeat,
+      var(--c-bl) bottom left / 30px 30px no-repeat, var(--c-br) bottom right / 30px 30px no-repeat;
+  }
+  @keyframes unfold { from { opacity: 0; transform: perspective(900px) rotateX(-14deg) translateY(12px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- สถิติ ---------- */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .stat { text-align: center; padding: 14px 8px 12px; }
+  .stat::after { background-size: 20px 20px !important; inset: 4px !important; }
+  .stat-num { font-family: var(--th); font-size: 1.9rem; font-weight: 700; line-height: 1; color: var(--green); }
+  .stat-num.n-gold { color: var(--gold-d); }
+  .stat-lab { font-size: .84rem; font-weight: 700; color: var(--ink-2); line-height: 1.35; margin-top: 6px; }
+  .stat-lab::before { content: ''; display: block; width: 26px; height: 2px; margin: 0 auto 6px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+
+  /* ---------- หัวข้อส่วน ---------- */
+  .sec { margin-top: 26px; }
+  .sec-title { display: flex; align-items: center; gap: 9px; margin: 0 0 12px; font-family: var(--th); font-weight: 700; font-size: 1.22rem; line-height: 1.4; color: var(--ink); }
+  .sec-title::before { content: ''; flex: none; width: 9px; height: 9px; transform: rotate(45deg); background: var(--g-gold); box-shadow: 0 0 0 1.5px var(--gold-d); }
+  .sec-title small { font-family: var(--th); font-size: .82rem; font-weight: 600; color: var(--muted); margin-left: auto; white-space: nowrap; }
+
+  /* ---------- กำหนดการ ---------- */
+  .ev-scroll { display: flex; align-items: flex-start; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 14px; margin: 0 -2px; scrollbar-width: thin; }
+  .ev { flex: 0 0 86%; max-width: 340px; scroll-snap-align: start; display: flex; gap: 12px; padding: 14px; cursor: pointer; }
+  .ev:active { transform: scale(.985); }
+  .ev-date {
+    flex: none; width: 66px; align-self: flex-start; border-radius: 12px; text-align: center; padding: 8px 4px 7px; color: var(--paper);
+    background: var(--g-green); box-shadow: 0 0 0 2px var(--gold), 0 8px 16px -10px rgba(7, 45, 33, .9);
+  }
+  .ev-date.dl { background: linear-gradient(180deg, #8a6420, #6e4f17); }
+  .ev-date .dw { font-size: .74rem; color: var(--gold-l); font-weight: 700; line-height: 1.2; }
+  .ev-date .dd { font-family: var(--th); font-size: 1.75rem; font-weight: 700; line-height: 1.1; }
+  .ev-date .dm { font-size: .74rem; color: var(--gold-l); font-weight: 700; line-height: 1.2; }
+  .ev-body { min-width: 0; flex: 1; position: relative; z-index: 1; }
+  .ev-title { font-family: var(--th); font-weight: 700; font-size: 1.04rem; line-height: 1.45; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ev-line { font-size: .9rem; color: var(--ink-2); line-height: 1.5; margin-top: 3px; }
+  .ev-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+  .empty-line { color: var(--muted); font-size: .95rem; padding: 6px 2px; }
+
+  /* ---------- ป้าย ---------- */
+  .badge { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; font-size: .8rem; line-height: 1.5; padding: 1px 10px; border-radius: 999px; white-space: nowrap; background: #fff7e0; color: var(--gold-dd); border: 1px solid #e3c97f; }
+  .badge.g { background: var(--green-ll); color: var(--green); border-color: rgba(31, 111, 74, .3); }
+  .badge.r { background: var(--bad-l); color: var(--bad); border-color: rgba(179, 38, 30, .25); }
+  .badge.b { background: var(--rec-l); color: var(--rec); border-color: rgba(36, 85, 122, .28); }
+
+  /* ---------- ค้นหาและตัวกรอง ---------- */
+  .search { display: flex; align-items: center; gap: 8px; background: var(--paper); border: 1.5px solid #d8bb6c; border-radius: 999px; padding: 8px 16px; box-shadow: 0 8px 18px -14px rgba(70, 52, 10, .6); }
+  .search svg { width: 18px; height: 18px; color: var(--gold-d); flex: none; }
+  .search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 1rem; color: var(--ink); padding: 2px 0; }
+  .search input::placeholder { color: #9aa79f; }
+  .search button { border: 0; background: transparent; color: var(--muted); font-size: 1.2rem; line-height: 1; cursor: pointer; padding: 0 2px; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 12px 2px 6px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; white-space: nowrap; border: 1px solid #e3c97f; background: #fff7e0; color: var(--gold-dd); border-radius: 999px; padding: 5px 13px; font-weight: 700; font-size: .9rem; cursor: pointer; }
+  .chip b { font-weight: 700; opacity: .7; margin-left: 4px; }
+  .chip.on { background: var(--g-green); color: var(--gold-xl); border-color: var(--green-d); box-shadow: 0 6px 14px -8px rgba(7, 45, 33, .9); }
+
+  /* ---------- รายการเอกสาร ---------- */
+  .docs { display: grid; gap: 12px; margin-top: 8px; }
+  .doc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; position: relative; z-index: 1; }
+  .doc-date { font-size: .82rem; color: var(--muted); white-space: nowrap; }
+  .doc h3 { font-family: var(--th); font-size: 1.14rem; line-height: 1.45; margin: 8px 0 4px; color: var(--green-d); font-weight: 700; position: relative; z-index: 1; }
+  .doc-meta { font-size: .86rem; color: var(--muted); line-height: 1.5; position: relative; z-index: 1; }
+  .doc-sum { font-size: .96rem; color: var(--ink-2); margin-top: 6px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; position: relative; z-index: 1; }
+  .doc-acts { display: flex; gap: 8px; margin-top: 12px; position: relative; z-index: 1; }
+
+  /* ---------- ปุ่ม ---------- */
+  .btn { position: relative; overflow: hidden; flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; padding: 8px 14px; border-radius: 12px; font-weight: 700; font-size: .96rem; line-height: 1.3; text-decoration: none; cursor: pointer; white-space: nowrap; }
+  .btn:active { transform: scale(.97); }
+  .btn-gold { background: var(--g-gold); color: var(--green-dd); border: 1px solid #b8902f; box-shadow: 0 8px 16px -10px rgba(110, 79, 23, .8), inset 0 1px 0 rgba(255, 255, 255, .7); }
+  .btn-gold::after { content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .7), transparent); transform: skewX(-20deg); animation: shine 3.4s ease-in-out infinite; }
+  @keyframes shine { 0%, 62% { left: -60%; } 100% { left: 140%; } }
+  .btn-green { background: var(--g-green); color: var(--gold-xl); border: 1px solid var(--green-dd); box-shadow: 0 8px 16px -10px rgba(7, 45, 33, .9); }
+  .btn-ghost { background: var(--paper); color: var(--green); border: 1.5px solid rgba(31, 111, 74, .55); }
+  .btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+
+  /* ---------- หน้าต่างรายละเอียด ---------- */
+  .modal { position: fixed; inset: 0; z-index: 50; display: none; align-items: flex-end; justify-content: center; background: rgba(7, 29, 22, .55); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+  .modal.show { display: flex; animation: fade .25s ease both; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .sheet { width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto; background: var(--cream); border-radius: 22px 22px 0 0; border: 1px solid var(--line); box-shadow: 0 -20px 40px -20px rgba(0, 0, 0, .5); animation: rise .38s var(--ease) both; }
+  @keyframes rise { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
+  @media (min-width: 700px) { .modal { align-items: center; } .sheet { border-radius: 22px; max-height: 86vh; } }
+  .sheet-head { position: sticky; top: 0; z-index: 2; background: var(--g-band); color: var(--paper); padding: 16px 56px 14px 18px; border-bottom: 2px solid var(--gold); }
+  .sheet-head .ht-k { font-size: .66rem; }
+  .sheet-head h2 { font-family: var(--th); font-size: 1.24rem; line-height: 1.45; margin: 4px 0 0; font-weight: 700; }
+  .x-btn { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #c9a243; background: #fffaf0; color: var(--green-d); font-size: 1.05rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .sheet-body { padding: 16px 16px 24px; display: grid; gap: 12px; }
+  .kv { display: grid; grid-template-columns: 92px 1fr; gap: 4px 10px; font-size: .94rem; position: relative; z-index: 1; }
+  .kv dt { color: var(--muted); font-weight: 600; }
+  .kv dd { margin: 0; color: var(--ink); }
+  .blk h4 { margin: 0 0 6px; font-size: .92rem; color: var(--gold-d); font-weight: 700; display: flex; align-items: center; gap: 7px; position: relative; z-index: 1; }
+  .blk h4::before { content: ''; width: 7px; height: 7px; transform: rotate(45deg); background: var(--g-gold); box-shadow: 0 0 0 1px var(--gold-d); }
+  .blk p { margin: 0; position: relative; z-index: 1; }
+  .blk ul { margin: 0; padding-left: 20px; position: relative; z-index: 1; }
+  .blk li { margin: 3px 0; }
+  .blk li::marker { color: var(--gold); }
+  .blk details { position: relative; z-index: 1; }
+  .blk summary { cursor: pointer; font-weight: 700; color: var(--green); }
+  .blk pre { white-space: pre-wrap; font-family: inherit; margin: 8px 0 0; font-size: .92rem; color: var(--ink-2); }
+  .ev-mini { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px dashed var(--line-2); }
+  .ev-mini:first-of-type { border-top: 0; }
+  .ev-mini .ev-date { width: 54px; padding: 6px 2px; }
+  .ev-mini .ev-date .dd { font-size: 1.35rem; }
+  .note-bad { background: var(--bad-l); color: var(--bad); border: 1px solid rgba(179, 38, 30, .25); border-radius: 12px; padding: 10px 12px; font-size: .92rem; }
+  .sheet-acts { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  /* ---------- สถานะ ---------- */
+  .loading { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 48px 12px; color: var(--muted); }
+  .ring { width: 42px; height: 42px; border-radius: 50%; border: 3px solid var(--gold-xl); border-top-color: var(--gold); border-right-color: var(--green-m); animation: spin .9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .empty { text-align: center; padding: 26px 16px; color: var(--muted); }
+  .empty b { display: block; font-family: var(--th); font-size: 1.08rem; color: var(--ink); margin-bottom: 4px; }
+  .err { color: var(--bad); }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); z-index: 80; background: var(--green-d); color: var(--gold-xl); border: 1px solid var(--gold); padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: .94rem; opacity: 0; pointer-events: none; transition: all .3s var(--ease); white-space: nowrap; }
+  .toast.show { opacity: 1; transform: translateX(-50%); }
+  .foot { text-align: center; margin-top: 32px; color: var(--gold-d); font-family: 'Cinzel', serif; font-size: .7rem; letter-spacing: .24em; }
+
+  @media (max-width: 380px) {
+    .hero h1 { font-size: 1.8rem; }
+    .stat-num { font-size: 1.6rem; }
+    .stat-lab { font-size: .8rem; }
+    .btn { font-size: .92rem; padding: 8px 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+
+<header class="hero">
+  <div class="hero-glow"></div>
+  <button class="btn-orb" id="refreshBtn" type="button" aria-label="โหลดข้อมูลใหม่" onclick="load(true)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+  </button>
+  <div class="ht-k">HEMODIALYSIS UNIT • DOCUMENT VAULT</div>
+  <h1>คลังเอกสารงาน</h1>
+  <div class="hero-sub">คำสั่ง • งานที่ต้องส่ง • ประชุมชี้แจง</div>
+  <div class="gold-rule"><span></span><i></i><span></span></div>
+</header>
+
+<main class="wrap" id="app">
+  <div class="loading" id="loading"><div class="ring"></div><div>กำลังโหลดคลังเอกสาร…</div></div>
+  <div id="content" hidden>
+    <section class="stats">
+      <div class="card stat"><div class="stat-num" id="stDocs">0</div><div class="stat-lab">เอกสาร</div></div>
+      <div class="card stat" style="animation-delay:.06s"><div class="stat-num n-gold" id="stMeet">0</div><div class="stat-lab"><span class="nw">นัดหมาย</span><span class="nw">ที่จะถึง</span></div></div>
+      <div class="card stat" style="animation-delay:.12s"><div class="stat-num" id="stDue">0</div><div class="stat-lab"><span class="nw">ส่งงาน</span><span class="nw">ใน 7 วัน</span></div></div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-title">กำหนดการที่จะถึง <small id="evCount"></small></h2>
+      <div class="ev-scroll" id="evList"></div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-title">เอกสารทั้งหมด <small id="docCount"></small></h2>
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="ค้นหา ชื่อเรื่อง เลขที่ หน่วยงาน…" autocomplete="off" oninput="onSearch(this.value)">
+        <button type="button" id="qClear" aria-label="ล้างคำค้น" onclick="clearSearch()" hidden>×</button>
+      </label>
+      <div class="chips" id="chips"></div>
+      <div class="docs" id="docList"></div>
+    </section>
+    <div class="foot">HD DOCUMENT VAULT</div>
+  </div>
+</main>
+
+<div class="modal" id="modal" onclick="if (event.target === this) closeDoc()">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <div class="ht-k" id="mKick">DOCUMENT</div>
+      <h2 id="mTitle"></h2>
+      <button class="x-btn" type="button" aria-label="ปิด" onclick="closeDoc()">✕</button>
+    </div>
+    <div class="sheet-body" id="mBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  const TOKEN = <?!= JSON.stringify(token) ?>;
+  const OPEN_DOC = <?!= JSON.stringify(docId) ?>;
+  const CATS = ['ทั้งหมด', 'ประชุม', 'คำสั่ง', 'ส่งงาน', 'ระบบงาน', 'แจ้งเวียน', 'อบรม', 'อื่น ๆ'];
+  const DEADLINE = 'กำหนดส่ง';
+  const M_S = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+  const M_L = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+  const D_S = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
+  const D_L = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
+  const S = { docs: [], events: [], today: '', cat: 'ทั้งหมด', q: '' };
+  let searchTimer = null;
+
+  // ---------- ตัวช่วย ----------
+  const $ = id => document.getElementById(id);
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+  function ymd(s) { const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? { y: +m[1], m: +m[2], d: +m[3] } : null; }
+  function dow(s) { const p = ymd(s); return new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay(); }
+  function thShort(s, withDow) { const p = ymd(s); if (!p) return ''; return (withDow ? D_S[dow(s)] + ' ' : '') + p.d + ' ' + M_S[p.m - 1] + ' ' + (p.y + 543); }
+  function thLong(s) { const p = ymd(s); if (!p) return ''; return 'วัน' + D_L[dow(s)] + 'ที่ ' + p.d + ' ' + M_L[p.m - 1] + ' ' + (p.y + 543); }
+  function tRange(a, b) { if (!a) return 'ไม่ระบุเวลา'; return a.replace(':', '.') + (b ? '–' + b.replace(':', '.') : '') + ' น.'; }
+  function diff(a, b) { const pa = ymd(a), pb = ymd(b); return Math.round((Date.UTC(pb.y, pb.m - 1, pb.d) - Date.UTC(pa.y, pa.m - 1, pa.d)) / 864e5); }
+  function rel(s) { if (!ymd(s) || !S.today) return ''; const d = diff(S.today, s); return d === 0 ? 'วันนี้' : d === 1 ? 'พรุ่งนี้' : d > 1 ? 'อีก ' + d + ' วัน' : 'ผ่านมาแล้ว ' + (-d) + ' วัน'; }
+  function addDays(s, n) { const p = ymd(s); return new Date(Date.UTC(p.y, p.m - 1, p.d + n)).toISOString().slice(0, 10); }
+  // กันคำประสมที่พบบ่อยถูกตัดกลางคำเมื่อขึ้นบรรทัดใหม่
+  const KEEP = ['เวรเปล', 'ขั้นสูง', 'ไตเทียม', 'ฟอกเลือด', 'หลอดเลือด', 'ตัวชี้วัด', 'การพยาบาล', 'บำราศนราดูร', 'ปฏิบัติงาน', 'ผู้ป่วย',
+    'เยี่ยมสำรวจ', 'ฟื้นคืนชีพ', 'คณะกรรมการ', 'คณะทำงาน', 'ชี้แจง', 'หัวหน้า', 'งบประมาณ', 'ห้องประชุม', 'โรงพยาบาล', 'อุบัติการณ์',
+    'ความเสี่ยง', 'เคลื่อนย้าย', 'ไตรมาส', 'แจ้งเวียน', 'บันทึกข้อความ', 'มาตรฐาน', 'พัฒนาคุณภาพ', 'ผู้เข้าอบรม', 'ภายใน'];
+  const KEEP_RE = new RegExp('(' + KEEP.join('|') + ')', 'g');
+  function nw(s) {
+    return esc(s).replace(KEEP_RE, '<span class="nw">$1</span>')
+      .replace(/((?:ครั้ง|ฉบับ|รุ่น|วัน)ที่)\s?(\d[\d\/.]*)/g, '<span class="nw">$1&nbsp;$2</span>')
+      .replace(/ที่ (\d)/g, 'ที่&nbsp;$1');
+  }
+  function safeUrl(u) { return /^https:\/\//.test(String(u || '')) ? String(u) : ''; }
+  function byTime(a, b) { return (a.date + (a.start || '99:99')).localeCompare(b.date + (b.start || '99:99')); }
+  function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200); }
+
+  // ---------- ลวดลายทองที่มุมการ์ด ----------
+  function setCorners() {
+    const svg = rot => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#fbe9ae"/><stop offset=".55" stop-color="#d4a73c"/><stop offset="1" stop-color="#9a7023"/></linearGradient></defs>' +
+      '<g transform="rotate(' + rot + ' 20 20)" fill="none" stroke="url(#g)" stroke-linecap="round">' +
+      '<path d="M2 27V8a6 6 0 0 1 6-6h19" stroke-width="1.8"/><path d="M6.5 21V10.5a4 4 0 0 1 4-4H21" stroke-width="1"/>' +
+      '<path d="M10.5 13.5c3.2-.3 5.1 1.6 5.3 4.8-3.2.3-5.1-1.6-5.3-4.8z" fill="url(#g)" stroke="none"/>' +
+      '<path d="M13.5 10.5c-.3 3.2 1.6 5.1 4.8 5.3" stroke-width="1"/>' +
+      '<circle cx="27" cy="2" r="1.5" fill="#d4a73c" stroke="none"/><circle cx="2" cy="27" r="1.5" fill="#d4a73c" stroke="none"/></g></svg>';
+    const url = rot => 'url("data:image/svg+xml,' + encodeURIComponent(svg(rot)) + '")';
+    const r = document.documentElement.style;
+    r.setProperty('--c-tl', url(0)); r.setProperty('--c-tr', url(90)); r.setProperty('--c-br', url(180)); r.setProperty('--c-bl', url(270));
+  }
+
+  function makeStars() {
+    const box = $('stars');
+    for (let i = 0; i < 30; i++) {
+      const s = document.createElement('i');
+      const size = 2 + Math.random() * 3.5;
+      s.style.cssText = 'left:' + (Math.random() * 100) + '%;top:' + (Math.random() * 100) + '%;width:' + size + 'px;height:' + size + 'px;' +
+        '--d:' + (3 + Math.random() * 4).toFixed(1) + 's;--dl:' + (Math.random() * 5).toFixed(1) + 's';
+      box.appendChild(s);
+    }
+  }
+
+  // ---------- โหลดข้อมูล ----------
+  function load(isRefresh) {
+    if (!(window.google && google.script && google.script.run)) { showError('เปิดหน้านี้จากลิงก์ในแชต LINE เท่านั้น'); return; }
+    $('refreshBtn').classList.add('spin');
+    google.script.run
+      .withSuccessHandler(d => {
+        $('refreshBtn').classList.remove('spin');
+        S.docs = (d && d.docs) || []; S.events = (d && d.events) || []; S.today = (d && d.today) || '';
+        $('loading').hidden = true; $('content').hidden = false;
+        renderAll();
+        if (isRefresh) toast('อัปเดตข้อมูลแล้ว');
+        else if (OPEN_DOC) openDoc(OPEN_DOC);
+      })
+      .withFailureHandler(e => { $('refreshBtn').classList.remove('spin'); showError(e && e.message ? e.message : String(e)); })
+      .getLibrary(TOKEN);
+  }
+
+  function showError(msg) {
+    $('loading').hidden = false; $('content').hidden = true;
+    $('loading').innerHTML = '<div class="card empty" style="max-width:420px"><b>เปิดคลังเอกสารไม่สำเร็จ</b><span class="err">' + esc(msg) + '</span></div>';
+  }
+
+  function renderAll() { renderStats(); renderEvents(); renderChips(); renderDocs(); }
+
+  function upcoming() { return S.events.filter(e => e.date >= S.today).sort(byTime); }
+
+  function renderStats() {
+    const up = upcoming();
+    const in7 = addDays(S.today, 7);
+    $('stDocs').textContent = S.docs.length;
+    $('stMeet').textContent = up.filter(e => e.kind !== DEADLINE).length;
+    $('stDue').textContent = up.filter(e => e.kind === DEADLINE && e.date <= in7).length;
+  }
+
+  function dateTile(e, cls) {
+    const p = ymd(e.date);
+    return '<div class="ev-date' + (e.kind === DEADLINE ? ' dl' : '') + (cls ? ' ' + cls : '') + '">' +
+      '<div class="dw">' + (p ? D_S[dow(e.date)] : '-') + '</div><div class="dd">' + (p ? p.d : '-') + '</div>' +
+      '<div class="dm">' + (p ? M_S[p.m - 1] + ' ' + String(p.y + 543).slice(2) : '') + '</div></div>';
+  }
+
+  function renderEvents() {
+    const list = upcoming().slice(0, 15);
+    $('evCount').textContent = list.length ? list.length + ' รายการ' : '';
+    if (!list.length) { $('evList').innerHTML = '<div class="empty-line">ยังไม่มีนัดหมายหรือกำหนดส่งที่จะถึง</div>'; return; }
+    $('evList').innerHTML = list.map((e, i) =>
+      '<div class="card ev" style="animation-delay:' + (Math.min(i, 8) * 0.05) + 's" onclick="openDoc(\'' + esc(e.docId) + '\')">' +
+      dateTile(e) +
+      '<div class="ev-body"><div class="ev-title">' + nw(e.title) + '</div>' +
+      '<div class="ev-line">🕘 ' + esc(tRange(e.start, e.end)) + '</div>' +
+      (e.location ? '<div class="ev-line">📍 ' + nw(e.location) + '</div>' : '') +
+      '<div class="ev-tags"><span class="badge' + (e.kind === DEADLINE ? ' r' : '') + '">' + esc(e.kind || 'นัดหมาย') + '</span>' +
+      '<span class="badge b">' + esc(rel(e.date)) + '</span>' +
+      (e.inGroupCal ? '<span class="badge g">✓ ปฏิทินกลุ่ม</span>' : '') + '</div></div></div>').join('');
+  }
+
+  function renderChips() {
+    const count = {};
+    S.docs.forEach(d => { count[d.category] = (count[d.category] || 0) + 1; });
+    $('chips').innerHTML = CATS.filter(c => c === 'ทั้งหมด' || count[c]).map(c =>
+      '<button type="button" class="chip' + (S.cat === c ? ' on' : '') + '" onclick="setCat(\'' + c + '\')">' + esc(c) +
+      '<b>' + (c === 'ทั้งหมด' ? S.docs.length : count[c]) + '</b></button>').join('');
+  }
+
+  function filtered() {
+    const q = S.q.trim().toLowerCase();
+    return S.docs.filter(d => (S.cat === 'ทั้งหมด' || d.category === S.cat) &&
+      (!q || [d.title, d.summary, d.docNo, d.fromOrg, d.keywords, d.fileName, d.category].join(' ').toLowerCase().indexOf(q) >= 0));
+  }
+
+  function renderDocs() {
+    const list = filtered();
+    $('docCount').textContent = list.length + ' รายการ';
+    if (!list.length) {
+      $('docList').innerHTML = '<div class="card empty"><b>' + (S.docs.length ? 'ไม่พบเอกสารที่ค้นหา' : 'ยังไม่มีเอกสารในคลัง') + '</b>' +
+        (S.docs.length ? 'ลองเปลี่ยนคำค้นหรือประเภท' : 'ส่งไฟล์หรือข้อความแจ้งงานเข้าแชตบอท ระบบจะสรุปและเก็บไว้ที่นี่') + '</div>';
+      return;
+    }
+    $('docList').innerHTML = list.map((d, i) => {
+      const meta = [d.docNo ? 'เลขที่ ' + d.docNo : '', d.docDate ? 'ลว. ' + thShort(d.docDate) : '', d.fromOrg].filter(Boolean).join(' • ');
+      const file = safeUrl(d.fileUrl);
+      return '<article class="card doc" style="animation-delay:' + (Math.min(i, 10) * 0.05) + 's">' +
+        '<div class="doc-top"><span class="badge">' + esc(d.category || 'อื่น ๆ') + '</span><span class="doc-date">รับ ' + esc(thShort(String(d.createdAt).slice(0, 10))) + '</span></div>' +
+        '<h3>' + nw(d.title) + '</h3>' +
+        (meta ? '<div class="doc-meta">' + nw(meta) + '</div>' : '') +
+        '<div class="doc-sum">' + nw(d.summary || '') + '</div>' +
+        '<div class="doc-acts">' +
+        (file ? '<a class="btn btn-gold" href="' + esc(file) + '" target="_blank" rel="noopener">📎 เปิดไฟล์</a>' : '') +
+        '<button type="button" class="btn btn-ghost" onclick="openDoc(\'' + esc(d.id) + '\')">รายละเอียด</button></div></article>';
+    }).join('');
+  }
+
+  function setCat(c) { S.cat = c; renderChips(); renderDocs(); }
+  function onSearch(v) { $('qClear').hidden = !v; clearTimeout(searchTimer); searchTimer = setTimeout(() => { S.q = v; renderDocs(); }, 160); }
+  function clearSearch() { $('q').value = ''; onSearch(''); }
+
+  // ---------- รายละเอียดเอกสาร ----------
+  function openDoc(id) {
+    const d = S.docs.filter(x => x.id === id)[0];
+    if (!d) { toast('ไม่พบเอกสารนี้'); return; }
+    const evs = S.events.filter(e => e.docId === id).sort(byTime);
+    const file = safeUrl(d.fileUrl);
+    const kv = [['เลขที่', d.docNo], ['ลงวันที่', thShort(d.docDate)], ['จาก', d.fromOrg], ['รับเข้าคลัง', thShort(String(d.createdAt).slice(0, 10))], ['ไฟล์', d.fileName]]
+      .filter(x => x[1]).map(x => '<dt>' + esc(x[0]) + '</dt><dd>' + nw(x[1]) + '</dd>').join('');
+    const acts = (d.actions || []).map(a => '<li>' + nw(a.task) + (a.owner ? ' <span class="badge g">' + esc(a.owner) + '</span>' : '') +
+      (a.due ? ' <span class="badge r">ภายใน ' + esc(thShort(a.due)) + (a.dueTime ? ' ' + esc(a.dueTime.replace(':', '.')) + ' น.' : '') + '</span>' : '') + '</li>').join('');
+    const evHtml = evs.map(e => '<div class="ev-mini">' + dateTile(e) + '<div class="ev-body"><div class="ev-title">' + nw(e.title) + '</div>' +
+      '<div class="ev-line">' + esc(thLong(e.date)) + ' • ' + esc(tRange(e.start, e.end)) + '</div>' +
+      (e.location ? '<div class="ev-line">📍 ' + esc(e.location) + '</div>' : '') +
+      '<div class="ev-tags"><span class="badge' + (e.kind === DEADLINE ? ' r' : '') + '">' + esc(e.kind) + '</span>' +
+      (e.inGroupCal ? '<span class="badge g">✓ อยู่ในปฏิทินกลุ่มแล้ว</span>' : '') + '</div></div></div>').join('');
+
+    $('mKick').textContent = 'DOCUMENT • ' + (d.category || 'อื่น ๆ');
+    $('mTitle').innerHTML = nw(d.title);
+    $('mBody').innerHTML =
+      (d.status === 'ai_error' ? '<div class="note-bad">AI ยังอ่านเอกสารนี้ไม่สำเร็จ กดปุ่ม "ให้ AI อ่านใหม่" ในการ์ดที่แชต LINE ได้</div>' : '') +
+      (kv ? '<div class="card"><dl class="kv">' + kv + '</dl></div>' : '') +
+      '<div class="card blk"><h4>สรุป</h4><p>' + nw(d.summary || '-') + '</p></div>' +
+      ((d.keyPoints || []).length ? '<div class="card blk"><h4>ประเด็นสำคัญ</h4><ul>' + d.keyPoints.map(k => '<li>' + nw(k) + '</li>').join('') + '</ul></div>' : '') +
+      (acts ? '<div class="card blk"><h4>สิ่งที่ต้องดำเนินการ</h4><ul>' + acts + '</ul></div>' : '') +
+      (evHtml ? '<div class="card blk"><h4>นัดหมาย</h4>' + evHtml + '</div>' : '') +
+      (d.detail ? '<div class="card blk"><details><summary>รายละเอียดทั้งหมด</summary><pre>' + esc(d.detail) + '</pre></details></div>' : '') +
+      (d.fullText ? '<div class="card blk"><details><summary>ข้อความต้นฉบับ</summary><pre>' + esc(d.fullText) + '</pre></details></div>' : '') +
+      '<div class="sheet-acts">' +
+      (file ? '<a class="btn btn-gold" href="' + esc(file) + '" target="_blank" rel="noopener">📎 เปิดไฟล์</a>' +
+        '<button type="button" class="btn btn-green" onclick="copyLink(\'' + esc(file) + '\')">คัดลอกลิงก์ไฟล์</button>' : '') +
+      '<button type="button" class="btn btn-ghost" onclick="closeDoc()">ปิด</button></div>';
+    $('modal').classList.add('show');
+    $('modal').querySelector('.sheet').scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDoc() { $('modal').classList.remove('show'); document.body.style.overflow = ''; }
+
+  function copyLink(url) {
+    const done = () => toast('คัดลอกลิงก์แล้ว');
+    const fallback = () => {
+      const ta = document.createElement('textarea');
+      ta.value = url; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { prompt('คัดลอกลิงก์นี้', url); }
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fallback);
+    else fallback();
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDoc(); });
+  setCorners();
+  makeStars();
+  load(false);
+</script>
+</body>
+</html>
